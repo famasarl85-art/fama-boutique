@@ -5,19 +5,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FAMA SARL | Boutique</title>
-<style>
 
+<style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f3f7fc;color:#17243a}
 header{background:linear-gradient(135deg,#0864c5,#07336b);color:white;padding:27px 18px;text-align:center}
 header h1{font-size:30px;margin:0}
 header p{margin:9px 0 0}
 nav{background:white;padding:13px;text-align:center;position:sticky;top:0;z-index:2;box-shadow:0 2px 8px #0001}
-nav a{color:#0755b8;text-decoration:none;font-weight:bold;margin:0 12px}
+nav a{color:#0755b8;text-decoration:none;font-weight:bold;margin:0 9px;display:inline-block;padding:5px}
 main{max-width:900px;margin:auto;padding:18px}
 .intro{background:#e4f0ff;padding:22px;border-radius:15px;margin-bottom:22px}
-.intro h2{color:#07336b;margin-top:0}
-h2{color:#07336b}
+.intro h2,h2{color:#07336b}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
 .card{background:white;border-radius:15px;overflow:hidden;box-shadow:0 4px 15px #12305012}
 .photo{height:185px;background:#e7f1ff;display:flex;align-items:center;justify-content:center;font-size:75px}
@@ -33,9 +32,15 @@ button:active{opacity:.8}
 .total{font-size:22px;font-weight:bold;color:#0755b8}
 .remove{background:#e9f1fc;color:#0755b8;padding:8px;margin-top:7px}
 .note{background:#fff5dc;color:#74500b;padding:13px;border-radius:9px;line-height:1.5;margin-top:15px}
+.promo-section{margin-top:28px}
+.promo-card{background:#fff;border:2px solid #f4b942;border-radius:15px;padding:18px;margin-bottom:15px}
+.promo-card h3{color:#b56b00;margin-top:0}
+.promo-price{font-size:20px;font-weight:bold;color:#0755b8}
+.empty-promo{background:#fff;padding:18px;border-radius:12px;color:#64748b}
 footer{text-align:center;padding:25px;color:#64748b;font-size:13px}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -45,10 +50,12 @@ footer{text-align:center;padding:25px;color:#64748b;font-size:13px}
 
 <nav>
 <a href="#catalogue">Nos produits</a>
-<a href="#panier">Mon panier</a>
+<a href="#promotions">🔥 Nos promotions</a>
+<a href="#panier">Mon panier 🛒</a>
 </nav>
 
 <main>
+
 <section class="intro">
 <h2>Bienvenue chez FAMA SARL</h2>
 <p>Découvrez notre sélection de produits de soins et d'hygiène.</p>
@@ -57,13 +64,16 @@ footer{text-align:center;padding:25px;color:#64748b;font-size:13px}
 
 <section id="catalogue">
 <h2>Notre catalogue</h2>
+
 <div class="grid">
 
 <article class="card">
 <div class="photo">🧴</div>
+
 <div class="content">
 <h3>Pommade apaisante</h3>
 <p>Produit de soins proposé par FAMA SARL.</p>
+
 <div class="price">
 Unité : 4 000 FCFA<br>
 Paquet de 5 : 20 000 FCFA
@@ -85,13 +95,23 @@ Paquet de 5 : 20 000 FCFA
 </div>
 </section>
 
+<section id="promotions" class="promo-section">
+<h2>🔥 Nos promotions</h2>
+<div id="promoList"></div>
+</section>
+
 <section class="cart" id="panier">
 <h2>Mon panier 🛒</h2>
+
 <div id="cartItems">Votre panier est vide.</div>
+
 <p>Total : <span class="total" id="total">0 FCFA</span></p>
+
 <button onclick="showCheckout()">Continuer</button>
+
 <div id="checkout"></div>
 </section>
+
 </main>
 
 <footer>
@@ -102,23 +122,84 @@ Contact WhatsApp : 07 12 51 66 54
 <script>
 let cart=[];
 
+/*
+POUR AJOUTER UNE PROMOTION PLUS TARD :
+
+{
+ active:true,
+ title:"Nom de la promotion",
+ description:"Description de l'offre",
+ oldPrice:4000,
+ price:3500,
+ startDate:"2026-12-15",
+ endDate:"2026-12-20"
+}
+
+Les dates doivent être au format AAAA-MM-JJ.
+La promotion s'affiche uniquement pendant sa période.
+*/
+
+const promotions = [];
+
 function money(n){
  return n.toLocaleString("fr-FR")+" FCFA";
+}
+
+function renderPromotions(){
+ const area=document.getElementById("promoList");
+ const today=new Date();
+ today.setHours(0,0,0,0);
+
+ const activePromotions=promotions.filter(p=>{
+  if(!p.active) return false;
+
+  const start=new Date(p.startDate+"T00:00:00");
+  const end=new Date(p.endDate+"T23:59:59");
+
+  return today>=start && today<=end && p.price<p.oldPrice;
+ });
+
+ if(activePromotions.length===0){
+  area.innerHTML='<div class="empty-promo">Aucune promotion en cours. Revenez bientôt découvrir nos offres !</div>';
+  return;
+ }
+
+ area.innerHTML=activePromotions.map(p=>`
+  <div class="promo-card">
+   <h3>🔥 ${p.title}</h3>
+   <p>${p.description}</p>
+   <p><del>${money(p.oldPrice)}</del></p>
+   <div class="promo-price">${money(p.price)}</div>
+   <p><small>Offre valable du ${p.startDate} au ${p.endDate} inclus.</small></p>
+  </div>
+ `).join("");
 }
 
 function addToCart(){
  const price=Number(document.getElementById("format").value);
  const qty=Math.max(1,parseInt(document.getElementById("qty").value)||1);
  const format=price===4000?"Unité":"Paquet de 5";
+
  const existing=cart.find(p=>p.price===price);
- if(existing){existing.qty+=qty;}
- else{cart.push({name:"Pommade apaisante",format,price,qty});}
+
+ if(existing){
+  existing.qty+=qty;
+ }else{
+  cart.push({
+   name:"Pommade apaisante",
+   format,
+   price,
+   qty
+  });
+ }
+
  renderCart();
  document.getElementById("panier").scrollIntoView({behavior:"smooth"});
 }
 
 function renderCart(){
  const area=document.getElementById("cartItems");
+
  if(cart.length===0){
   area.textContent="Votre panier est vide.";
  }else{
@@ -131,6 +212,7 @@ function renderCart(){
    </div>
   `).join("");
  }
+
  const total=cart.reduce((sum,p)=>sum+p.price*p.qty,0);
  document.getElementById("total").textContent=money(total);
 }
@@ -145,13 +227,17 @@ function showCheckout(){
   alert("Ajoutez d'abord un produit à votre panier.");
   return;
  }
+
  document.getElementById("checkout").innerHTML=`
- <div class="note">
- <strong>Prochaine étape : paiement sécurisé.</strong><br>
- Les paiements Wave et Orange Money seront ajoutés prochainement.
- Pour le moment, le panier permet de préparer vos achats, mais aucune commande payée ne peut être validée sur le site.
- </div>`;
+  <div class="note">
+   <strong>Prochaine étape : paiement sécurisé.</strong><br>
+   Les paiements Wave et Orange Money seront ajoutés prochainement.
+   Pour le moment, le panier permet de préparer vos achats, mais aucune commande payée ne peut être validée sur le site.
+  </div>
+ `;
 }
+
+renderPromotions();
 </script>
 
 </body>
