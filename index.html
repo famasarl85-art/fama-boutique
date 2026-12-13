@@ -3,190 +3,155 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FAMA SARL - Boutique</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAMA SARL | Boutique</title>
 <style>
-:root {
-  --blue: #0755b8;
-  --dark: #07336b;
-  --light: #edf5ff;
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f5f8fc;
-  color: #17243a;
-}
-header {
-  background: linear-gradient(135deg, #0755b8, #07336b);
-  color: white;
-  padding: 28px 18px;
-  text-align: center;
-}
-header h1 { margin: 0; font-size: 29px; }
-header p { margin: 8px 0 0; }
-main {
-  max-width: 650px;
-  margin: auto;
-  padding: 18px;
-}
-.section {
-  background: white;
-  padding: 18px;
-  border-radius: 15px;
-  margin-bottom: 17px;
-  box-shadow: 0 3px 14px #12305012;
-}
-h2 { color: var(--dark); font-size: 20px; }
-.product-image {
-  background: var(--light);
-  border-radius: 12px;
-  min-height: 175px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 65px;
-}
-.product h3 { margin-bottom: 5px; }
-.price { color: var(--blue); font-weight: bold; }
-label {
-  display: block;
-  margin: 13px 0 6px;
-  font-weight: bold;
-}
-input, select, textarea {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #cbd6e5;
-  border-radius: 9px;
-  font-size: 15px;
-  background: white;
-}
-button {
-  border: 0;
-  border-radius: 10px;
-  padding: 13px 16px;
-  background: var(--blue);
-  color: white;
-  font-size: 16px;
-  font-weight: bold;
-  width: 100%;
-  margin-top: 12px;
-}
-button:disabled {
-  background: #9baec6;
-  cursor: not-allowed;
-}
-.total {
-  font-size: 21px;
-  font-weight: bold;
-  color: var(--blue);
-}
-.notice {
-  background: #fff5dc;
-  color: #74500b;
-  padding: 13px;
-  border-radius: 9px;
-  line-height: 1.5;
-}
-footer {
-  text-align: center;
-  color: #64748b;
-  padding: 20px;
-  font-size: 13px;
-}
+
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f7fc;color:#17243a}
+header{background:linear-gradient(135deg,#0864c5,#07336b);color:white;padding:27px 18px;text-align:center}
+header h1{font-size:30px;margin:0}
+header p{margin:9px 0 0}
+nav{background:white;padding:13px;text-align:center;position:sticky;top:0;z-index:2;box-shadow:0 2px 8px #0001}
+nav a{color:#0755b8;text-decoration:none;font-weight:bold;margin:0 12px}
+main{max-width:900px;margin:auto;padding:18px}
+.intro{background:#e4f0ff;padding:22px;border-radius:15px;margin-bottom:22px}
+.intro h2{color:#07336b;margin-top:0}
+h2{color:#07336b}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:white;border-radius:15px;overflow:hidden;box-shadow:0 4px 15px #12305012}
+.photo{height:185px;background:#e7f1ff;display:flex;align-items:center;justify-content:center;font-size:75px}
+.content{padding:16px}
+.content h3{margin:0 0 9px;color:#07336b}
+.price{color:#0755b8;font-weight:bold;line-height:1.7}
+select,input{width:100%;padding:12px;border:1px solid #ccd8e8;border-radius:9px;margin-top:7px;background:white;font-size:15px}
+label{display:block;margin-top:12px;font-weight:bold;font-size:14px}
+button{width:100%;border:0;border-radius:9px;background:#0755b8;color:white;padding:13px;font-weight:bold;font-size:15px;margin-top:13px}
+button:active{opacity:.8}
+.cart{background:white;border-radius:15px;padding:18px;margin-top:25px;box-shadow:0 4px 15px #12305012}
+.cart-line{border-bottom:1px solid #e4eaf2;padding:10px 0}
+.total{font-size:22px;font-weight:bold;color:#0755b8}
+.remove{background:#e9f1fc;color:#0755b8;padding:8px;margin-top:7px}
+.note{background:#fff5dc;color:#74500b;padding:13px;border-radius:9px;line-height:1.5;margin-top:15px}
+footer{text-align:center;padding:25px;color:#64748b;font-size:13px}
 </style>
 </head>
 <body>
 
 <header>
-  <h1>FAMA SARL</h1>
-  <p>Votre boutique de soins et d'hygiène</p>
+<h1>FAMA SARL</h1>
+<p>Votre boutique de soins et d'hygiène</p>
 </header>
 
+<nav>
+<a href="#catalogue">Nos produits</a>
+<a href="#panier">Mon panier</a>
+</nav>
+
 <main>
-  <section class="section">
-    <h2>Bienvenue chez FAMA SARL</h2>
-    <p>Découvrez nos produits de soins et d'hygiène. Commandez facilement depuis votre téléphone.</p>
-  </section>
+<section class="intro">
+<h2>Bienvenue chez FAMA SARL</h2>
+<p>Découvrez notre sélection de produits de soins et d'hygiène.</p>
+<p><strong>Commandez facilement et profitez de nos offres.</strong></p>
+</section>
 
-  <section class="section product">
-    <div class="product-image">🧴</div>
-    <h3>Pommade apaisante</h3>
-    <p>Produit de soins proposé par FAMA SARL.</p>
-    <p class="price">4 000 FCFA l'unité</p>
-    <p class="price">20 000 FCFA le paquet de 5</p>
+<section id="catalogue">
+<h2>Notre catalogue</h2>
+<div class="grid">
 
-    <label for="format">Choisir le format</label>
-    <select id="format" onchange="updateTotal()">
-      <option value="4000">1 unité - 4 000 FCFA</option>
-      <option value="20000">Paquet de 5 - 20 000 FCFA</option>
-    </select>
+<article class="card">
+<div class="photo">🧴</div>
+<div class="content">
+<h3>Pommade apaisante</h3>
+<p>Produit de soins proposé par FAMA SARL.</p>
+<div class="price">
+Unité : 4 000 FCFA<br>
+Paquet de 5 : 20 000 FCFA
+</div>
 
-    <label for="quantity">Quantité</label>
-    <input id="quantity" type="number" min="1" value="1" oninput="updateTotal()">
+<label for="format">Format</label>
+<select id="format">
+<option value="4000">1 unité - 4 000 FCFA</option>
+<option value="20000">Paquet de 5 - 20 000 FCFA</option>
+</select>
 
-    <p>Total : <span class="total" id="total">4 000 FCFA</span></p>
-  </section>
+<label for="qty">Quantité</label>
+<input id="qty" type="number" min="1" value="1">
 
-  <section class="section">
-    <h2>Informations de livraison</h2>
+<button onclick="addToCart()">Ajouter au panier</button>
+</div>
+</article>
 
-    <form id="orderForm">
-      <label for="name">Nom et prénom</label>
-      <input id="name" required placeholder="Votre nom complet">
+</div>
+</section>
 
-      <label for="phone">Numéro de téléphone</label>
-      <input id="phone" type="tel" required placeholder="Votre numéro">
-
-      <label for="commune">Commune</label>
-      <input id="commune" required placeholder="Ex : Cocody, Yopougon...">
-
-      <label for="district">Quartier</label>
-      <input id="district" required placeholder="Votre quartier">
-
-      <label for="address">Adresse de livraison</label>
-      <textarea id="address" required placeholder="Précisez votre adresse"></textarea>
-
-      <label for="payment">Moyen de paiement souhaité</label>
-      <select id="payment" required>
-        <option value="">Choisir un moyen de paiement</option>
-        <option value="Wave">Wave</option>
-        <option value="Orange Money">Orange Money</option>
-      </select>
-
-      <label for="instructions">Instructions supplémentaires (facultatif)</label>
-      <textarea id="instructions" placeholder="Précisions pour la livraison"></textarea>
-
-      <div class="notice">
-        <strong>Paiement sécurisé en préparation.</strong><br>
-        Les intégrations marchandes Wave et Orange Money sont en cours d'activation. Aucun paiement n'est encore possible sur ce site. Votre commande ne sera confirmée qu'après paiement vérifié.
-      </div>
-
-      <button type="submit" disabled>
-        Paiement sécurisé bientôt disponible
-      </button>
-    </form>
-  </section>
+<section class="cart" id="panier">
+<h2>Mon panier 🛒</h2>
+<div id="cartItems">Votre panier est vide.</div>
+<p>Total : <span class="total" id="total">0 FCFA</span></p>
+<button onclick="showCheckout()">Continuer</button>
+<div id="checkout"></div>
+</section>
 </main>
 
 <footer>
-  FAMA SARL · Produits de soins et d'hygiène
+FAMA SARL · Produits de soins et d'hygiène<br>
+Contact WhatsApp : 07 12 51 66 54
 </footer>
 
 <script>
-function updateTotal() {
-  const price = Number(document.getElementById("format").value);
-  const quantity = Math.max(1, Number(document.getElementById("quantity").value) || 1);
-  const total = price * quantity;
-  document.getElementById("total").textContent =
-    total.toLocaleString("fr-FR") + " FCFA";
+let cart=[];
+
+function money(n){
+ return n.toLocaleString("fr-FR")+" FCFA";
 }
 
-document.getElementById("orderForm").addEventListener("submit", function(event) {
-  event.preventDefault();
-});
+function addToCart(){
+ const price=Number(document.getElementById("format").value);
+ const qty=Math.max(1,parseInt(document.getElementById("qty").value)||1);
+ const format=price===4000?"Unité":"Paquet de 5";
+ const existing=cart.find(p=>p.price===price);
+ if(existing){existing.qty+=qty;}
+ else{cart.push({name:"Pommade apaisante",format,price,qty});}
+ renderCart();
+ document.getElementById("panier").scrollIntoView({behavior:"smooth"});
+}
+
+function renderCart(){
+ const area=document.getElementById("cartItems");
+ if(cart.length===0){
+  area.textContent="Votre panier est vide.";
+ }else{
+  area.innerHTML=cart.map((p,i)=>`
+   <div class="cart-line">
+    <strong>${p.name}</strong><br>
+    ${p.format} × ${p.qty}<br>
+    ${money(p.price*p.qty)}
+    <button class="remove" onclick="removeItem(${i})">Retirer</button>
+   </div>
+  `).join("");
+ }
+ const total=cart.reduce((sum,p)=>sum+p.price*p.qty,0);
+ document.getElementById("total").textContent=money(total);
+}
+
+function removeItem(i){
+ cart.splice(i,1);
+ renderCart();
+}
+
+function showCheckout(){
+ if(cart.length===0){
+  alert("Ajoutez d'abord un produit à votre panier.");
+  return;
+ }
+ document.getElementById("checkout").innerHTML=`
+ <div class="note">
+ <strong>Prochaine étape : paiement sécurisé.</strong><br>
+ Les paiements Wave et Orange Money seront ajoutés prochainement.
+ Pour le moment, le panier permet de préparer vos achats, mais aucune commande payée ne peut être validée sur le site.
+ </div>`;
+}
 </script>
 
 </body>
