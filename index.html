@@ -13,31 +13,34 @@ header{background:linear-gradient(135deg,#0864c5,#07336b);color:white;padding:27
 header h1{font-size:30px;margin:0}
 header p{margin:9px 0 0}
 nav{background:white;padding:13px;text-align:center;position:sticky;top:0;z-index:2;box-shadow:0 2px 8px #0001}
-nav a{color:#0755b8;text-decoration:none;font-weight:bold;margin:0 9px;display:inline-block;padding:5px}
+nav a{color:#0755b8;text-decoration:none;font-weight:bold;margin:0 8px;display:inline-block;padding:5px}
 main{max-width:900px;margin:auto;padding:18px}
 .intro{background:#e4f0ff;padding:22px;border-radius:15px;margin-bottom:22px}
-.intro h2,h2{color:#07336b}
+h2{color:#07336b}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
-.card{background:white;border-radius:15px;overflow:hidden;box-shadow:0 4px 15px #12305012}
+.card,.cart,.checkout{background:white;border-radius:15px;overflow:hidden;box-shadow:0 4px 15px #12305012}
 .photo{height:185px;background:#e7f1ff;display:flex;align-items:center;justify-content:center;font-size:75px}
 .content{padding:16px}
 .content h3{margin:0 0 9px;color:#07336b}
 .price{color:#0755b8;font-weight:bold;line-height:1.7}
-select,input{width:100%;padding:12px;border:1px solid #ccd8e8;border-radius:9px;margin-top:7px;background:white;font-size:15px}
+select,input,textarea{width:100%;padding:12px;border:1px solid #ccd8e8;border-radius:9px;margin-top:7px;background:white;font-size:15px}
 label{display:block;margin-top:12px;font-weight:bold;font-size:14px}
 button{width:100%;border:0;border-radius:9px;background:#0755b8;color:white;padding:13px;font-weight:bold;font-size:15px;margin-top:13px}
 button:active{opacity:.8}
-.cart{background:white;border-radius:15px;padding:18px;margin-top:25px;box-shadow:0 4px 15px #12305012}
+.cart,.checkout{padding:18px;margin-top:25px}
 .cart-line{border-bottom:1px solid #e4eaf2;padding:10px 0}
 .total{font-size:22px;font-weight:bold;color:#0755b8}
 .remove{background:#e9f1fc;color:#0755b8;padding:8px;margin-top:7px}
 .note{background:#fff5dc;color:#74500b;padding:13px;border-radius:9px;line-height:1.5;margin-top:15px}
 .promo-section{margin-top:28px}
-.promo-card{background:#fff;border:2px solid #f4b942;border-radius:15px;padding:18px;margin-bottom:15px}
+.promo-card{background:white;border:2px solid #f4b942;border-radius:15px;padding:18px;margin-bottom:15px}
 .promo-card h3{color:#b56b00;margin-top:0}
 .promo-price{font-size:20px;font-weight:bold;color:#0755b8}
-.empty-promo{background:#fff;padding:18px;border-radius:12px;color:#64748b}
+.empty-promo{background:white;padding:18px;border-radius:12px;color:#64748b}
+.shipping-box{background:#eaf3ff;border-radius:12px;padding:15px;margin-top:15px;line-height:1.6}
+.summary{background:#f3f7fc;border-radius:10px;padding:15px;margin-top:15px;line-height:1.9}
 footer{text-align:center;padding:25px;color:#64748b;font-size:13px}
+.small{font-size:13px;color:#64748b}
 </style>
 </head>
 
@@ -50,7 +53,7 @@ footer{text-align:center;padding:25px;color:#64748b;font-size:13px}
 
 <nav>
 <a href="#catalogue">Nos produits</a>
-<a href="#promotions">🔥 Nos promotions</a>
+<a href="#promotions">🔥 Promotions</a>
 <a href="#panier">Mon panier 🛒</a>
 </nav>
 
@@ -59,17 +62,15 @@ footer{text-align:center;padding:25px;color:#64748b;font-size:13px}
 <section class="intro">
 <h2>Bienvenue chez FAMA SARL</h2>
 <p>Découvrez notre sélection de produits de soins et d'hygiène.</p>
-<p><strong>Commandez facilement et profitez de nos offres.</strong></p>
+<p><strong>Commandez facilement et faites-vous livrer partout en Côte d'Ivoire !</strong></p>
 </section>
 
 <section id="catalogue">
 <h2>Notre catalogue</h2>
 
 <div class="grid">
-
 <article class="card">
 <div class="photo">🧴</div>
-
 <div class="content">
 <h3>Pommade apaisante</h3>
 <p>Produit de soins proposé par FAMA SARL.</p>
@@ -91,7 +92,6 @@ Paquet de 5 : 20 000 FCFA
 <button onclick="addToCart()">Ajouter au panier</button>
 </div>
 </article>
-
 </div>
 </section>
 
@@ -102,44 +102,72 @@ Paquet de 5 : 20 000 FCFA
 
 <section class="cart" id="panier">
 <h2>Mon panier 🛒</h2>
-
 <div id="cartItems">Votre panier est vide.</div>
+<p>Total des produits : <span class="total" id="total">0 FCFA</span></p>
+<button onclick="showCheckout()">Continuer ma commande</button>
+</section>
 
-<p>Total : <span class="total" id="total">0 FCFA</span></p>
+<section class="checkout" id="commande" hidden>
+<h2>📦 Informations de livraison</h2>
 
-<button onclick="showCheckout()">Continuer</button>
+<label for="customerName">Nom et prénom</label>
+<input id="customerName" type="text" placeholder="Votre nom complet">
 
-<div id="checkout"></div>
+<label for="customerPhone">Numéro de téléphone</label>
+<input id="customerPhone" type="tel" placeholder="Exemple : 07 00 00 00 00">
+
+<label for="destination">Où souhaitez-vous être livré ?</label>
+<select id="destination" onchange="updateShipping()">
+<option value="">Choisir votre destination</option>
+<option value="abidjan">Abidjan</option>
+<option value="interieur">Autre ville de Côte d'Ivoire</option>
+</select>
+
+<div id="cityArea" hidden>
+<label for="city">Ville de destination</label>
+<input id="city" type="text" placeholder="Exemple : Yamoussoukro, Bouaké, Daloa...">
+</div>
+
+<label for="district">Commune ou quartier</label>
+<input id="district" type="text" placeholder="Votre commune ou quartier">
+
+<label for="address">Adresse précise ou point de repère</label>
+<textarea id="address" rows="3" placeholder="Indiquez votre adresse ou un point de repère"></textarea>
+
+<label for="instructions">Instructions supplémentaires (facultatif)</label>
+<textarea id="instructions" rows="2" placeholder="Informations utiles pour la livraison"></textarea>
+
+<div class="shipping-box" id="shippingInfo">
+Choisissez votre destination pour connaître les frais de livraison ou d'expédition.
+</div>
+
+<div class="summary" id="orderSummary">
+<strong>Récapitulatif de votre commande</strong><br>
+Produits : <span id="productAmount">0 FCFA</span><br>
+Expédition : <span id="shippingAmount">À déterminer</span><br>
+<strong>Montant à payer à la commande : <span id="amountDue">À déterminer</span></strong>
+</div>
+
+<div class="note">
+Le paiement sécurisé Wave et Orange Money sera activé après l'intégration de leurs services. Cette page calcule les montants, mais ne confirme pas un paiement.
+</div>
+
+<button onclick="prepareOrder()">Vérifier ma commande</button>
+<div id="orderMessage"></div>
 </section>
 
 </main>
 
 <footer>
 FAMA SARL · Produits de soins et d'hygiène<br>
+Livraison à Abidjan et expédition dans les autres villes de Côte d'Ivoire.<br>
 Contact WhatsApp : 07 12 51 66 54
 </footer>
 
 <script>
 let cart=[];
 
-/*
-POUR AJOUTER UNE PROMOTION PLUS TARD :
-
-{
- active:true,
- title:"Nom de la promotion",
- description:"Description de l'offre",
- oldPrice:4000,
- price:3500,
- startDate:"2026-12-15",
- endDate:"2026-12-20"
-}
-
-Les dates doivent être au format AAAA-MM-JJ.
-La promotion s'affiche uniquement pendant sa période.
-*/
-
-const promotions = [];
+const promotions=[];
 
 function money(n){
  return n.toLocaleString("fr-FR")+" FCFA";
@@ -152,10 +180,8 @@ function renderPromotions(){
 
  const activePromotions=promotions.filter(p=>{
   if(!p.active) return false;
-
   const start=new Date(p.startDate+"T00:00:00");
   const end=new Date(p.endDate+"T23:59:59");
-
   return today>=start && today<=end && p.price<p.oldPrice;
  });
 
@@ -179,18 +205,12 @@ function addToCart(){
  const price=Number(document.getElementById("format").value);
  const qty=Math.max(1,parseInt(document.getElementById("qty").value)||1);
  const format=price===4000?"Unité":"Paquet de 5";
-
  const existing=cart.find(p=>p.price===price);
 
  if(existing){
   existing.qty+=qty;
  }else{
-  cart.push({
-   name:"Pommade apaisante",
-   format,
-   price,
-   qty
-  });
+  cart.push({name:"Pommade apaisante",format,price,qty});
  }
 
  renderCart();
@@ -213,8 +233,12 @@ function renderCart(){
   `).join("");
  }
 
- const total=cart.reduce((sum,p)=>sum+p.price*p.qty,0);
- document.getElementById("total").textContent=money(total);
+ document.getElementById("total").textContent=money(productTotal());
+ updateShipping();
+}
+
+function productTotal(){
+ return cart.reduce((sum,p)=>sum+p.price*p.qty,0);
 }
 
 function removeItem(i){
@@ -228,16 +252,95 @@ function showCheckout(){
   return;
  }
 
- document.getElementById("checkout").innerHTML=`
-  <div class="note">
-   <strong>Prochaine étape : paiement sécurisé.</strong><br>
-   Les paiements Wave et Orange Money seront ajoutés prochainement.
-   Pour le moment, le panier permet de préparer vos achats, mais aucune commande payée ne peut être validée sur le site.
+ document.getElementById("commande").hidden=false;
+ document.getElementById("commande").scrollIntoView({behavior:"smooth"});
+ updateShipping();
+}
+
+function updateShipping(){
+ const destination=document.getElementById("destination").value;
+ const cityArea=document.getElementById("cityArea");
+ const info=document.getElementById("shippingInfo");
+ const productAmount=productTotal();
+
+ cityArea.hidden=destination!=="interieur";
+
+ let shipping=0;
+ let due=productAmount;
+
+ if(destination==="abidjan"){
+  info.innerHTML="<strong>Livraison à Abidjan :</strong><br>Les frais de livraison seront payés par le client à la réception du colis. Ils ne sont pas ajoutés au paiement des produits.";
+  document.getElementById("shippingAmount").textContent="À payer à la réception";
+  document.getElementById("amountDue").textContent=money(due);
+ }else if(destination==="interieur"){
+  shipping=3000;
+  due=productAmount+shipping;
+  info.innerHTML="<strong>Expédition hors d'Abidjan : 3 000 FCFA.</strong><br>Ces frais sont ajoutés automatiquement au prix des produits et payés en même temps que la commande.";
+  document.getElementById("shippingAmount").textContent=money(shipping);
+  document.getElementById("amountDue").textContent=money(due);
+ }else{
+  info.textContent="Choisissez votre destination pour calculer les frais.";
+  document.getElementById("shippingAmount").textContent="À déterminer";
+  document.getElementById("amountDue").textContent="À déterminer";
+ }
+
+ document.getElementById("productAmount").textContent=money(productAmount);
+}
+
+function prepareOrder(){
+ const name=document.getElementById("customerName").value.trim();
+ const phone=document.getElementById("customerPhone").value.trim();
+ const destination=document.getElementById("destination").value;
+ const city=document.getElementById("city").value.trim();
+ const district=document.getElementById("district").value.trim();
+ const address=document.getElementById("address").value.trim();
+ const instructions=document.getElementById("instructions").value.trim();
+
+ if(cart.length===0){
+  alert("Votre panier est vide.");
+  return;
+ }
+
+ if(!name||!phone||!destination||!district||!address){
+  alert("Merci de remplir votre nom, téléphone, destination, quartier et adresse.");
+  return;
+ }
+
+ if(destination==="interieur"&&!city){
+  alert("Merci de préciser votre ville de destination.");
+  return;
+ }
+
+ const shipping=destination==="interieur"?3000:0;
+ const due=productTotal()+shipping;
+ const destinationText=destination==="abidjan"?"Abidjan":"Hors d'Abidjan : "+city;
+
+ document.getElementById("orderMessage").innerHTML=`
+  <div class="shipping-box">
+   <strong>Votre commande est prête à être vérifiée.</strong><br><br>
+   Client : ${escapeHTML(name)}<br>
+   Téléphone : ${escapeHTML(phone)}<br>
+   Destination : ${escapeHTML(destinationText)}<br>
+   Quartier : ${escapeHTML(district)}<br>
+   Adresse : ${escapeHTML(address)}<br>
+   Instructions : ${escapeHTML(instructions||"Aucune")}<br><br>
+   Produits : ${money(productTotal())}<br>
+   ${destination==="interieur"?"Expédition : "+money(shipping)+"<br>":"Livraison : frais à payer à la réception<br>"}
+   <strong>Montant des produits et frais d'expédition à payer à la commande : ${money(due)}</strong><br><br>
+   <strong>Attention :</strong> aucun paiement n'a été effectué et aucune commande n'est encore confirmée sur le site. Le paiement sécurisé doit être activé avant validation définitive.
   </div>
  `;
+ document.getElementById("orderMessage").scrollIntoView({behavior:"smooth"});
+}
+
+function escapeHTML(value){
+ return value.replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+ });
 }
 
 renderPromotions();
+renderCart();
 </script>
 
 </body>
